@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>חיים עדיין חי</title>
+    <style>
+        /* הטמעת פונטים מקומיים */
+        @font-face {
+            font-family: 'Haim Bold';
+            src: url('fonts/VC_Haim-Bold.otf') format('opentype');
+            font-weight: bold;
+        }
+        @font-face {
+            font-family: 'Haim Narrow';
+            src: url('fonts/VC_Haim-Tzar.otf') format('opentype');
+            font-weight: normal;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #000000;
+            --klein-blue: #002FA7;
+            --border-style: 2px solid #000000;
+            
+            --font-main-bold: 'Haim Bold', sans-serif;
+            --font-main-narrow: 'Haim Narrow', sans-serif;
+            --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            line-height: 1.4;
+        }
+
+        .site-meta {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            z-index: 100;
+            background: rgba(255,255,255,0.9);
+            padding: 4px 8px;
+            border: 1px solid var(--text-color);
+        }
+
+        section {
+            width: 100vw;
+            border-bottom: var(--border-style);
+            padding: 5% 6%;
+        }
+
+        /* מסך פתיחה */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--bg-color);
+            padding: 0;
+        }
+
+        .hero h1 {
+            font-family: var(--font-main-bold);
+            font-size: clamp(16rem, 45vw, 80rem);
+            font-weight: bold;
+            line-height: 0.65;
+            letter-spacing: -0.05em;
+            text-align: center;
+            width: 100vw;
+            white-space: nowrap;
+        }
+
+        /* משפט השראה */
+        .intro-statement {
+            min-height: 40vh;
+            display: flex;
+            align-items: center;
+            justify-content: right;
+        }
+
+        .hero-statement {
+            font-family: var(--font-main-narrow);
+            max-width: 1100px;
+            font-size: clamp(2.2rem, 4.5vw, 4rem);
+            line-height: 1.2;
+            text-align: right;
+            border-right: 12px solid var(--klein-blue);
+            padding-right: 25px;
+            letter-spacing: 0.02em;
+        }
+
+        /* מבנה פרקים */
+        .content-section {
+            background: var(--bg-color);
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 20px;
+            align-items: start;
+            padding-top: 40px;
+            padding-bottom: 40px;
+        }
+
+        .chapter-letter {
+            font-family: var(--font-main-bold);
+            font-size: clamp(11rem, 22vw, 26rem);
+            color: var(--klein-blue);
+            line-height: 0.7;
+            text-align: right;
+        }
+
+        .chapter-body {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: right;
+            padding-top: 15px;
+        }
+
+        .content-section h2 {
+            font-family: var(--font-main-narrow);
+            font-size: clamp(2.8rem, 5vw, 5rem);
+            line-height: 1.0;
+            margin-bottom: 15px;
+            width: 100%;
+            letter-spacing: 0.08em;
+        }
+
+        .content-section p {
+            font-family: var(--font-body);
+            font-size: clamp(1.15rem, 1.5vw, 1.35rem);
+            max-width: 750px;
+            text-align: right;
+            font-weight: 400;
+            color: #222222;
+        }
+
+        /* כותרת מעבר - מוגדלת משמעותית */
+        .transition-banner {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 10% 6%;
+            text-align: right;
+        }
+
+        .transition-banner h2 {
+            font-family: var(--font-main-narrow);
+            font-size: clamp(6rem, 20vw, 35rem); /* מוגדל לבקשתך לנוכחות מאסיבית */
+            line-height: 0.8;
+            color: var(--text-color);
+            width: 100vw;
+            white-space: nowrap;
+            letter-spacing: -0.02em;
+        }
+
+        /* כותרות הקטגוריות של הגלריה */
+        .category-title {
+            font-family: var(--font-main-bold);
+            font-size: clamp(4.5rem, 9vw, 11rem);
+            color: var(--klein-blue);
+            margin-bottom: 40px;
+            text-align: right;
+            line-height: 0.9;
+        }
+
+        /* גלריית תמונות - יישור לימין, מרווחים קבועים ואחידים של 25px */
+        .archive-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-start; 
+            gap: 25px; 
+            width: 100%;
+        }
+
+        /* הגדרת גובה קטלוגי מעודן לרוב הקטגוריות */
+        .grid-item {
+            height: 240px; 
+            display: block;
+            position: relative;
+        }
+
+        /* קטגוריית מוזיקה בלבד - הגדלה משמעותית פי 2 של התמונות */
+        #albums .grid-item {
+            height: 600px; /* הוכפל פי 2 לאימפקט מונומנטלי של עטיפות אלבומים */
+        }
+
+        /* המסגרת השחורה הדקה מולבשת ישירות על התמונה בלי שום רווחים לבנים */
+        .grid-item img {
+            height: 100%;
+            width: auto; 
+            object-fit: contain;
+            border: var(--border-style); 
+            display: block;
+        }
+
+        .image-meta {
+            position: absolute;
+            bottom: 8px;
+            left: 8px;
+            background: var(--bg-color);
+            padding: 2px 6px;
+            font-family: monospace;
+            font-size: 0.7rem;
+            border: 1px solid var(--text-color);
+            color: var(--klein-blue);
+            z-index: 5;
+        }
+
+        @media (max-width: 900px) {
+            .content-section {
+                grid-template-columns: 1fr;
+                gap: 0px;
+            }
+            .chapter-letter {
+                text-align: right;
+                font-size: 10rem;
+            }
+            .grid-item {
+                height: 180px;
+            }
+            #albums .grid-item {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="site-meta">HAIM FONT ARCHIVE // B.DES 2026</div>
+
+    <section class="hero">
+        <h1>חיים</h1>
+    </section>
+
+    <section class="intro-statement">
+        <div class="hero-statement">
+            "גופן 'חיים' לא נולד בשביל למות. הוא נולד כדי לצעוק את המודרניזם העברי ברחובות, ונשאר כדי להוכיח שהאות העברית יכולה להיות כבדה, נוכחת וקיימת בכל רגע ביומיום שלנו."
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="chapter-letter">א</div>
+        <div class="chapter-body">
+            <h2>האנרגיה של הגוש השחור</h2>
+            <p>
+                גופן 'חיים' הוא מהפכה גיאומטרית בשפה העברית. הוא מאופיין באותיות פשוטות, ריבועיות וחסרות תגים (סנס-סריף), אשר עוצבו בהשפעה ישירה של סגנונות הכתב החדשים ואסכולת ה'באוהאוס' האירופית. בניגוד מוחלט לאותיות המסורתיות והתנ"כיות שהתבססו על קליגרפיה חלוצית ועיטורים מורכבים, 'חיים' מציג את האות העברית בקוויה הבסיסיים ביותר, תוך שמירה על עובי קו אחיד לחלוטין בין הקווים האופקיים והאנכיים. הנוכחות שלו אינה נובעת מאלגנטיות קישוטית, אלא מכוח דינמי חסר פשרות. הוא לא נועד לקריאה של טקסטים ארוכים ורציפים, אלא לתפוס את העין, לתבוע תשומת לב ולהוות עוגן ויזואלי אגרסיבי במרחב.
+            </p>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="chapter-letter">ב</div>
+        <div class="chapter-body">
+            <h2>מבודפשט לתל אביב: הולדת האות המודרנית</h2>
+            <p>
+                הגופן המהפכני עוצב בשנות העשרים בהונגריה על ידי המעצב הגרפי, הצייר והטיפוגרף <strong>פסח עיר-שי</strong>. כשעיר-שי החל לפתח את האות המודרנית, הוא זכה לעידוד מפתיע ומשמעותי מצד המשורר הלאומי, חיים נחמן ביאליק, וכהוקרה על כך קרא לגופן על שמו: "חיים".
+                <br><br>
+                עיר-שי עלה לארץ ישראל בשנת 1925 והביא איתו את הבשורה הטיפוגרפית, כשהוא מעצב כרזות, שלטים וכותרות עיתונים שבלטו ברחובות תל אביב הצעירה. התעלומה והבלבול סביב הקרדיט הגיעו מספר שנים מאוחר יותר: בשנת 1929, הטיפוגרף יאן לוויט ביקר בארץ ישראל, נחשף לאות, והחליט להכליל אותה בקובץ טיפוגרפי פרי עטו – מה שגרם לרבים לאורך השנים לשייך לו בטעות את עיצוב הגופן.
+            </p>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="chapter-letter">ג</div>
+        <div class="chapter-body">
+            <h2>הגופן שנע בין קצוות החיים והרצינות</h2>
+            <p>
+                עם הטמעתו הציבורית, גופן 'חיים' הפך לסמל של עוצמה, ישירות ורצינות מוחלטת. מעבר לכרזות הרחוב והספרים, הוא הפך לגופן המוביל של כותרות העיתונים הגדולות בישראל – האות שדרכה הציבור קרא את הידיעות הדרמטיות, הממלכתיות והרציניות ביותר של המדינה.
+                <br><br>
+                האירוניה ההיסטורית היא שדווקא התכונות שהפכו אותו ללהיט עיתונאי וחלוצי – היותו כבד, חד-משמעי וקשוח – הפכו אותו ברבות השנים גם לגופן הנפוץ ביותר של מודעות האבל בישראל. הציבור הרחב התרגל לראות בו אות של עצב ופרידה, ושכח שבבסיסו, הוא הגופן של החיים הדינמיים, האמנות והרצינות היומיומית. מעבר לכך, כיום יש לו גם שימושים מפתיעים ולא צפויים במרחב הציבורי, והאתר הזה בא להפנות אליהם את תשומת הלב ולהחזיר את הגופן אל מרחב החיים.
+            </p>
+        </div>
+    </section>
+
+    <section class="transition-banner">
+        <h2>בחיים האמיתיים</h2>
+    </section>
+
+    <section id="street">
+        <div class="category-title">ברחוב</div>
+        <div id="grid-street" class="archive-grid"></div>
+    </section>
+
+    <section id="books">
+        <div class="category-title">ספרים וכתבי עת</div>
+        <div id="grid-books" class="archive-grid"></div>
+    </section>
+
+    <section id="albums">
+        <div class="category-title">מוזיקה</div>
+        <div id="grid-albums" class="archive-grid"></div>
+    </section>
+
+    <section id="design">
+        <div class="category-title">עיצוב גרפי ופוסטרים</div>
+        <div id="grid-design" class="archive-grid"></div>
+    </section>
+
+    <script>
+        // *** כמויות מעודכנות ומדויקות (כולל 46 לרחוב) ***
+        const counts = {
+            street: 46,  
+            books: 40,
+            albums: 26,
+            design: 23
+        };
+
+        const formats = ['jpg', 'png', 'webp', 'avif', 'jpeg', 'JPG', 'PNG', 'WEBP', 'AVIF', 'JPEG'];
+
+        function generateGallery(category, totalImages, gridId, prefix) {
+            const grid = document.getElementById(gridId);
+            let html = '';
+            let imageNumbers = [];
+
+            for (let i = 1; i <= totalImages; i++) {
+                imageNumbers.push(i);
+            }
+            
+            if (category === 'street' || category === 'design') {
+                imageNumbers.sort(() => Math.random() - 0.5);
+            }
+
+            imageNumbers.forEach((num, index) => {
+                let baseName = (num === 1) ? `img` : `img (${num - 1})`;
+
+                html += `
+                    <div class="grid-item" id="box-${category}-${num}">
+                        <img id="img-${category}-${num}" src="images/${category}/${baseName}.jpg" alt="${category}" 
+                             onerror="tryNextFormat(this, '${category}', '${baseName}', 1)">
+                        <div class="image-meta">${prefix}_${String(index + 1).padStart(2, '0')}</div>
+                    </div>
+                `;
+            });
+
+            grid.innerHTML = html;
+        }
+
+        function tryNextFormat(imgElement, category, baseName, formatIndex) {
+            if (formatIndex < formats.length) {
+                const nextExt = formats[formatIndex];
+                imgElement.src = `images/${category}/${baseName}.${nextExt}`;
+                imgElement.setAttribute('onerror', `tryNextFormat(this, '${category}', '${baseName}', ${formatIndex + 1})`);
+            } else {
+                imgElement.parentElement.style.display = 'none';
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            generateGallery('street', counts.street, 'grid-street', 'ST');
+            generateGallery('books', counts.books, 'grid-books', 'BK');
+            generateGallery('albums', counts.albums, 'grid-albums', 'AL');
+            generateGallery('design', counts.design, 'grid-design', 'DS');
+        });
+    </script>
+
+</body>
+</html>
